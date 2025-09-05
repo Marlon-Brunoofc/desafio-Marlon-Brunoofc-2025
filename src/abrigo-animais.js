@@ -9,10 +9,7 @@ class AbrigoAnimais {
       Bebe:  { especie: 'cão',    favoritos: ['LASER', 'RATO', 'BOLA'] },
       Loco:  { especie: 'jabuti', favoritos: ['SKATE', 'RATO'] },
     };
-
-    this.brinquedosValidos = new Set([
-      'RATO','BOLA','NOVELO','LASER','CAIXA','SKATE'
-    ]);
+    this.brinquedosValidos = new Set(['RATO','BOLA','NOVELO','LASER','CAIXA','SKATE']);
   }
 
   _parseLista(str) {
@@ -38,24 +35,20 @@ class AbrigoAnimais {
     const pessoa2 = this._parseLista(brinquedosPessoa2);
     const ordem   = this._parseLista(ordemAnimais);
 
-    // valida brinquedos
+    
     const todos = [...pessoa1, ...pessoa2];
     const brinquedoInvalido =
       this._temDuplicados(pessoa1) ||
       this._temDuplicados(pessoa2) ||
       !todos.every(x => this.brinquedosValidos.has(x));
-    if (brinquedoInvalido) {
-      return { erro: 'Brinquedo inválido' };
-    }
+    if (brinquedoInvalido) return { erro: 'Brinquedo inválido' };
 
-    // valida animais
+  
     const animalInvalido =
       this._temDuplicados(ordem) || !ordem.every(a => this.animais[a]);
-    if (animalInvalido) {
-      return { erro: 'Animal inválido' };
-    }
+    if (animalInvalido) return { erro: 'Animal inválido' };
 
-    // decisão de adoção
+   
     const resultado = [];
     for (const nome of ordem) {
       const fav = this.animais[nome].favoritos;
@@ -65,14 +58,11 @@ class AbrigoAnimais {
       let destino = 'abrigo';
       if (p1 && !p2) destino = 'pessoa 1';
       else if (!p1 && p2) destino = 'pessoa 2';
-      // se p1 && p2 OU !p1 && !p2 => fica "abrigo" (empate)
 
       resultado.push(`${nome} - ${destino}`);
     }
 
-    // ordena alfabeticamente
     resultado.sort((a, b) => a.localeCompare(b, 'pt-BR'));
-
     return { lista: resultado };
   }
 }
